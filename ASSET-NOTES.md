@@ -35,3 +35,22 @@ consistent characters, studio soft shadows and clear separation between scenes.
 The journey uses the original full image as a CSS image strip. Motion and active
 steps are authored in Vue/CSS and can be paused; reduced-motion preferences are
 respected. The partnership illustration also uses subtle CSS movement.
+
+## Regional markets coordinator
+
+Saved at `public/assets/market-coordinator.png`, generated with the built-in
+image generation tool for the regional markets animation.
+
+Prompt: Premium square 3D clay illustration for ALHADI PHARMA's global markets
+section. A friendly male pharmaceutical trade coordinator with dark hair, subtle
+beard, round glasses, charcoal business jacket, white shirt and turquoise tie.
+Waist-up, beside a white globe with raised continents and turquoise route points.
+Medical shipment boxes with turquoise plus signs in the foreground. Coordinator
+on the left, globe on the right, with generous margins. Sophisticated SaaS
+claymorphism inspired by the supplied screenshots: grayscale skin, white and
+charcoal matte clay, delicate tactile texture, turquoise #2cbab1 accents, pale
+mint studio background, soft shadows. No writing, labels, logos or watermark.
+
+The service scenes reuse the generated market-journey illustration as a CSS
+image strip, with separate animated overlays. The regional route changes with
+the selected tab. Both sections have pause controls and honor reduced motion.
