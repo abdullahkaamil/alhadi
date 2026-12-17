@@ -1,6 +1,6 @@
 import { readFile, access } from 'node:fs/promises'
 import assert from 'node:assert/strict'
-const base = new URL('../.output/public/', import.meta.url)
+const base = new URL('../dist/client/', import.meta.url)
 for (const [file,lang,heading] of [['index.html','en','Connecting markets.'],['de/index.html','de','Märkte verbinden.']]) {
  const html = await readFile(new URL(file,base),'utf8')
  assert.match(html,new RegExp(`<html[^>]+lang="${lang}"`))

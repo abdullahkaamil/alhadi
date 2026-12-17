@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "nuxt dev --host 127.0.0.1",
-    "build": "nuxt generate",
+    "build": "nuxt generate && node scripts/prepare-worker.mjs",
     "generate": "nuxt generate",
     "postinstall": "nuxt prepare"
   },
