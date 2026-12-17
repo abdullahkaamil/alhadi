@@ -54,3 +54,20 @@ mint studio background, soft shadows. No writing, labels, logos or watermark.
 The service scenes reuse the generated market-journey illustration as a CSS
 image strip, with separate animated overlays. The regional route changes with
 the selected tab. Both sections have pause controls and honor reduced motion.
+
+## Partnership anatomy correction
+
+`public/assets/pharma-partnership.png` was replaced at the owner's request using
+the built-in image editing tool. The rendered image URL includes `?v=hands-2`
+to prevent browsers reusing the previous illustration.
+
+Edit prompt: Correct the female character's two-right-hand anatomy. Give her
+exactly one left hand and one right hand, attached continuously to the correct
+shoulder, arm, elbow and wrist. She shakes the man's right hand with her own right
+hand. Her right arm originates from her anatomical right shoulder (viewer left)
+and extends naturally across her lower front to the handshake. Her left arm
+originates at her anatomical left shoulder (viewer right) and holds the medicine
+box against her upper torso with a correct left hand. Adjust only her arm/hand
+poses and the medicine box position as needed. Preserve the characters' identities,
+faces, hair, clothing, the man's body, background, lighting, turquoise palette,
+3D clay style and overall composition. No extra limbs or added text.
