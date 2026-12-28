@@ -16,8 +16,8 @@
         </p>
         <address class="enquiry-contact">
           <a href="mailto:info@alhadipharma.com">info@alhadipharma.com</a>
-          <a href="tel:+49611029234">+49 611 029234</a>
-          <span>Ostendstr., Berlin, {{ de ? 'Deutschland' : 'Germany' }}</span>
+          <a href="tel:+491779250414">+49 177 9250414</a>
+          <span>Hamburg, {{ de ? 'Deutschland' : 'Germany' }}</span>
         </address>
         <div class="enquiry-signoff">
           <span aria-hidden="true">+</span>

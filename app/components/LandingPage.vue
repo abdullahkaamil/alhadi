@@ -19,6 +19,7 @@
           @click="menuOpen = false"
         >
           <a href="#about" :class="{ active: activeSection === 'about' }">{{ t(2) }}</a>
+          <a href="#products" :class="{ active: activeSection === 'products' }">{{ isDe ? 'Produkte' : 'Products' }}</a>
           <a href="#services" :class="{ active: activeSection === 'services' }">{{ t(3) }}</a>
           <a href="#reach" :class="{ active: activeSection === 'reach' }">{{ t(4) }}</a>
           <a href="#faq" :class="{ active: activeSection === 'faq' }">FAQ</a>
@@ -175,6 +176,8 @@
           </a>
         </div>
       </section>
+
+      <ProductCategories />
 
       <section id="services" class="expertise section">
         <div class="wrap">
@@ -366,8 +369,8 @@
           <p class="footer-summary">
             {{
               isDe
-                ? 'Beratung aus Berlin für pharmazeutische Beschaffung, europäische Eigenmarken und Markteintritt in Zentralasien, Südasien und dem Nahen Osten.'
-                : 'Berlin-based consultancy for pharmaceutical sourcing, European private labelling and market entry across Central Asia, South Asia and the Middle East.'
+                ? 'Beratung aus Hamburg für pharmazeutische Beschaffung, europäische Eigenmarken und Markteintritt in Zentralasien, Südasien und dem Nahen Osten.'
+                : 'Hamburg-based consultancy for pharmaceutical sourcing, European private labelling and market entry across Central Asia, South Asia and the Middle East.'
             }}
           </p>
         </div>
@@ -376,6 +379,7 @@
           <h4>{{ isDe ? 'Navigation' : 'Navigation' }}</h4>
           <ul>
             <li><a href="#about">{{ t(2) }}</a></li>
+            <li><a href="#products">{{ isDe ? 'Produkte' : 'Products' }}</a></li>
             <li><a href="#services">{{ t(3) }}</a></li>
             <li><a href="#process">{{ isDe ? 'Unser Prozess' : 'Our process' }}</a></li>
             <li><a href="#reach">{{ t(4) }}</a></li>
@@ -413,8 +417,8 @@
           <h4>{{ t(91) }}</h4>
           <ul>
             <li><a href="mailto:info@alhadipharma.com">info@alhadipharma.com</a></li>
-            <li><a href="tel:+49611029234">+49 611 029234</a></li>
-            <li><span>Ostendstr., Berlin, {{ isDe ? 'Deutschland' : 'Germany' }}</span></li>
+            <li><a href="tel:+491779250414">+49 177 9250414</a></li>
+            <li><span>Hamburg, {{ isDe ? 'Deutschland' : 'Germany' }}</span></li>
             <li class="footer-lang">
               <NuxtLink :to="languageUrl('en')" :aria-current="!isDe ? 'page' : undefined" lang="en">English</NuxtLink>
               <span aria-hidden="true">·</span>
@@ -502,13 +506,13 @@ const highlights = computed(() =>
   isDe.value
     ? [
         { value: 'Seit 2008', label: 'Branchen- & Vertriebserfahrung' },
-        { value: 'Berlin, DE', label: 'Europäische Compliance & Steuerung' },
+        { value: 'Hamburg, DE', label: 'Europäische Compliance & Steuerung' },
         { value: 'WHO / EU-GMP', label: 'Geprüfte Hersteller & CoA-Dokumentation' },
         { value: '3 Kernregionen', label: 'Zentralasien (GUS), Südasien & Naher Osten' }
       ]
     : [
         { value: 'Since 2008', label: 'Healthcare & distribution heritage' },
-        { value: 'Berlin, DE', label: 'European compliance & headquarters' },
+        { value: 'Hamburg, DE', label: 'European compliance & headquarters' },
         { value: 'WHO / EU-GMP', label: 'Verified facilities & batch CoAs' },
         { value: '3 Core Regions', label: 'Central Asia (CIS), South Asia & Middle East' }
       ]
@@ -631,7 +635,7 @@ onMounted(() => {
     },
     { rootMargin: '-35% 0px -55% 0px' }
   )
-  ;['about', 'services', 'reach', 'faq'].forEach((id) => {
+  ;['about', 'products', 'services', 'reach', 'faq'].forEach((id) => {
     const el = document.getElementById(id)
     if (el) spyObserver?.observe(el)
   })

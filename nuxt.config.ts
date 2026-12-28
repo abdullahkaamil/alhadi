@@ -10,8 +10,8 @@ export default defineNuxtConfig({
         { name: 'robots', content: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' },
         { name: 'author', content: 'ALHADI PHARMA' },
         { name: 'format-detection', content: 'telephone=no' },
-        { name: 'geo.region', content: 'DE-BE' },
-        { name: 'geo.placename', content: 'Berlin' }
+        { name: 'geo.region', content: 'DE-HH' },
+        { name: 'geo.placename', content: 'Hamburg' }
       ],
       link: [
         { rel: 'icon', href: '/assets/brand.svg', type: 'image/svg+xml' },

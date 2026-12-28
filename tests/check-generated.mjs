@@ -25,7 +25,7 @@ for (const [file, lang, heading, regionSnippet, faqSnippet] of [
   assert.match(html, new RegExp(`<html[^>]+lang="${lang}"`))
   assert.ok(html.includes(heading), `${file}: localized heading is prerendered`)
   assert.ok(html.includes('hreflang="de"') && html.includes('hreflang="en"'), `${file}: both language alternates exist`)
-  assert.match(html, /href="tel:\+49611029234"/, `${file}: telephone link present`)
+  assert.match(html, /href="tel:\+491779250414"/, `${file}: telephone link present`)
   assert.ok(html.includes('pharma-partnership.png'), `${file}: partnership image rendered`)
   assert.match(html, /_nuxt\//, `${file}: Nuxt production assets present`)
 

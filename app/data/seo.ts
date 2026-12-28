@@ -2,7 +2,7 @@ export const SITE_URL = 'https://alhadi-pharma.recep-8047.chatgpt.site'
 export const SITE_NAME = 'ALHADI PHARMA'
 export const LEGAL_NAME = 'ALHADI Pharmaceutical Marketing & Distribution'
 export const CONTACT_EMAIL = 'info@alhadipharma.com'
-export const CONTACT_PHONE = '+49 611 029234'
+export const CONTACT_PHONE = '+49 177 9250414'
 export const OG_IMAGE_URL = `${SITE_URL}/assets/pharma-partnership.png`
 export const LOGO_URL = `${SITE_URL}/assets/brand.svg`
 
@@ -25,7 +25,7 @@ export const seoMeta: Record<Locale, {
   en: {
     title: 'ALHADI PHARMA | Pharmaceutical Sourcing, EU Private Labelling & Market Entry',
     description:
-      'Berlin, Germany-based pharmaceutical trade & market entry consultancy. WHO-GMP/EU-GMP sourcing, European CDMO private-label supplements & CTD/ACTD regulatory affairs across Central Asia (CIS), South Asia & the Middle East.',
+      'Hamburg, Germany-based pharmaceutical trade & market entry consultancy. WHO-GMP/EU-GMP sourcing, European CDMO private-label supplements & CTD/ACTD regulatory affairs across Central Asia (CIS), South Asia & the Middle East.',
     keywords: [
       'ALHADI PHARMA',
       'pharmaceutical sourcing Germany',
@@ -46,7 +46,7 @@ export const seoMeta: Record<Locale, {
       'GxP compliance consulting',
       'batch-specific Certificate of Analysis CoA',
       'industrial chemicals sourcing Germany',
-      'Berlin pharmaceutical trade consultancy'
+      'Hamburg pharmaceutical trade consultancy'
     ],
     ogLocale: 'en_US',
     ogLocaleAlternate: 'de_DE',
@@ -56,7 +56,7 @@ export const seoMeta: Record<Locale, {
   de: {
     title: 'ALHADI PHARMA | Pharmazeutische Beschaffung, EU-Eigenmarken & Markteintritt',
     description:
-      'Beratung für Pharmahandel und Markteintritt mit Sitz in Berlin, Deutschland. WHO-GMP-/EU-GMP-Beschaffung, europäische CDMO-Eigenmarken für Supplements sowie CTD-/ACTD-Regulatory-Affairs für Zentralasien (GUS), Südasien & den Nahen Osten.',
+      'Beratung für Pharmahandel und Markteintritt mit Sitz in Hamburg, Deutschland. WHO-GMP-/EU-GMP-Beschaffung, europäische CDMO-Eigenmarken für Supplements sowie CTD-/ACTD-Regulatory-Affairs für Zentralasien (GUS), Südasien & den Nahen Osten.',
     keywords: [
       'ALHADI PHARMA',
       'pharmazeutische Beschaffung Deutschland',
@@ -76,7 +76,7 @@ export const seoMeta: Record<Locale, {
       'GxP Compliance Beratung',
       'Analysezertifikat CoA chargenspezifisch',
       'Industriechemikalien Beschaffung Deutschland',
-      'Pharma Handelsberatung Berlin'
+      'Pharma Handelsberatung Hamburg'
     ],
     ogLocale: 'de_DE',
     ogLocaleAlternate: 'en_US',
@@ -95,7 +95,7 @@ export const faqs: Record<Locale, FaqItem[]> = {
     {
       question: 'Which regions and markets does ALHADI PHARMA serve?',
       answer:
-        'Headquartered in Berlin, Germany, ALHADI PHARMA connects European and Asian manufacturing hubs (including Germany, EU CDMOs, India, Bangladesh, Pakistan, China and Vietnam) with emerging markets across Central Asia and the CIS region, South Asia (including Afghanistan), and the Middle East.'
+        'Headquartered in Hamburg, Germany, ALHADI PHARMA connects European and Asian manufacturing hubs (including Germany, EU CDMOs, India, Bangladesh, Pakistan, China and Vietnam) with emerging markets across Central Asia and the CIS region, South Asia (including Afghanistan), and the Middle East.'
     },
     {
       question: 'Can ALHADI PHARMA develop a European private-label food supplement brand?',
@@ -122,7 +122,7 @@ export const faqs: Record<Locale, FaqItem[]> = {
     {
       question: 'Welche Regionen und Zielmärkte deckt ALHADI PHARMA ab?',
       answer:
-        'Mit Sitz in Berlin, Deutschland verbindet ALHADI PHARMA europäische und asiatische Fertigungsstandorte (darunter Deutschland, EU-CDMOs, Indien, Bangladesch, Pakistan, China und Vietnam) mit Wachstumsmärkten in Zentralasien und der GUS-Region, Südasien (einschließlich Afghanistan) sowie dem Nahen Osten.'
+        'Mit Sitz in Hamburg, Deutschland verbindet ALHADI PHARMA europäische und asiatische Fertigungsstandorte (darunter Deutschland, EU-CDMOs, Indien, Bangladesch, Pakistan, China und Vietnam) mit Wachstumsmärkten in Zentralasien und der GUS-Region, Südasien (einschließlich Afghanistan) sowie dem Nahen Osten.'
     },
     {
       question: 'Unterstützt ALHADI PHARMA bei der Entwicklung europäischer Eigenmarken für Nahrungsergänzungsmittel?',
@@ -177,8 +177,7 @@ export function buildStructuredData(locale: Locale) {
         telephone: CONTACT_PHONE,
         address: {
           '@type': 'PostalAddress',
-          streetAddress: 'Ostendstr.',
-          addressLocality: 'Berlin',
+          addressLocality: 'Hamburg',
           addressCountry: 'DE'
         },
         areaServed: [
