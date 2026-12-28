@@ -1,0 +1,50 @@
+# ALHADI PHARMA — Search Engine & AI Search Crawler Directives
+
+User-agent: *
+Allow: /
+Disallow: /api/
+
+# Explicit welcome for Google, Bing & AI Search / Citation Crawlers
+User-agent: Googlebot
+Allow: /
+Disallow: /api/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /api/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /api/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /api/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /api/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /api/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /api/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /api/
+
+User-agent: anthropic-ai
+Allow: /
+Disallow: /api/
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /api/
+
+# Sitemap & AI Discovery Index
+Sitemap: https://alhadi-pharma.recep-8047.chatgpt.site/sitemap.xml
+# LLMs.txt: https://alhadi-pharma.recep-8047.chatgpt.site/llms.txt

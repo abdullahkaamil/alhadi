@@ -3,5 +3,25 @@ export default defineNuxtConfig({
   devtools: { enabled: false },
   css: ['~/assets/css/main.css'],
   nitro: { prerender: { routes: ['/', '/de/'] } },
-  app: { head: { meta: [{ name: 'theme-color', content: '#073456' }], link: [{ rel: 'icon', href: '/assets/brand.svg', type: 'image/svg+xml' }] } },
+  app: {
+    head: {
+      meta: [
+        { name: 'theme-color', content: '#073456' },
+        { name: 'robots', content: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' },
+        { name: 'author', content: 'ALHADI PHARMA' },
+        { name: 'format-detection', content: 'telephone=no' },
+        { name: 'geo.region', content: 'DE-BE' },
+        { name: 'geo.placename', content: 'Berlin' }
+      ],
+      link: [
+        { rel: 'icon', href: '/assets/brand.svg', type: 'image/svg+xml' },
+        { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
+        { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
+        {
+          rel: 'stylesheet',
+          href: 'https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700&display=swap'
+        }
+      ]
+    }
+  }
 })
