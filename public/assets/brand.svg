@@ -1,1 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 64"><g fill="#2cbab1"><path d="M0 29a24 24 0 0 1 48 0ZM0 34h48a24 24 0 0 1-48 0Z"/><path d="M54 29V17a12 12 0 0 1 24 0v12ZM54 34h24v12a12 12 0 0 1-24 0Z"/><path d="M94 17h10v10h10v10h-10v10H94V37H84V27h10Z"/></g><g fill="#073456" font-family="Arial,sans-serif"><text x="128" y="33" font-weight="700" font-size="31" letter-spacing="-.7">ALHADI</text><text x="129" y="48" font-size="10" font-weight="600" letter-spacing=".3">Pharmaceutical Marketing</text><text x="129" y="61" font-size="10" font-weight="600" letter-spacing=".3">&amp; Distribution</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1614" height="324" viewBox="0 0 1614 324" role="img" aria-labelledby="logo-title logo-description">
+  <title id="logo-title">ALHADI</title>
+  <desc id="logo-description">Teal split tablet, capsule and medical cross beside the navy ALHADI wordmark.</desc>
+  <g fill="#2fb9b2">
+    <path d="M14.5 150A137 137 0 0 1 287.5 150Z M14.5 175H287.5A137 137 0 0 1 14.5 175Z"/>
+    <path d="M312 150V88A62 62 0 0 1 436 88V150Z M312 175H436V237A62 62 0 0 1 312 237Z"/>
+    <path d="M548 76H598V138H660V188H598V250H548V188H486V138H548Z"/>
+  </g>
+  <g fill="#04365b" fill-rule="evenodd" transform="translate(0 77)">
+    <path transform="translate(784)" d="M0 172 62 0H94L153 172H118L106 138H46L34 172ZM56 108H96L76 49Z"/>
+    <path transform="translate(956)" d="M0 0H33V141H129V172H0Z"/>
+    <path transform="translate(1095)" d="M0 0H33V70H94V0H127V172H94V101H33V172H0Z"/>
+    <path transform="translate(1240)" d="M0 172 62 0H94L153 172H118L106 138H46L34 172ZM56 108H96L76 49Z"/>
+    <path transform="translate(1412)" d="M0 0H58C107 0 132 28 132 86S107 172 58 172H0ZM33 31V141H57C86 141 99 121 99 86S86 31 57 31Z"/>
+    <path transform="translate(1565)" d="M0 0H34V172H0Z"/>
+  </g>
+</svg>

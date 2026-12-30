@@ -4,30 +4,29 @@
 
     <div class="header-shell" :class="{ scrolled: isScrolled }">
       <header class="header">
-        <a href="#top" class="brand" :aria-label="isDe ? 'ALHADI PHARMA Startseite' : 'ALHADI PHARMA home'">
+        <a href="#top" class="brand" :aria-label="ui('ALHADI PHARMA Startseite', 'ALHADI PHARMA home')">
           <img
-            src="/assets/brand.svg"
-            alt="ALHADI Pharmaceutical Marketing & Distribution"
-            width="230"
-            height="48"
+            src="/assets/brand.svg?v=20261229"
+            alt="ALHADI"
+            width="1614"
+            height="324"
           >
         </a>
         <nav
-          :aria-label="isDe ? 'Hauptnavigation' : 'Main navigation'"
+          :aria-label="ui('Hauptnavigation', 'Main navigation')"
           id="navigation"
           :class="{ open: menuOpen }"
           @click="menuOpen = false"
         >
           <a href="#about" :class="{ active: activeSection === 'about' }">{{ t(2) }}</a>
-          <a href="#products" :class="{ active: activeSection === 'products' }">{{ isDe ? 'Produkte' : 'Products' }}</a>
+          <a href="#products" :class="{ active: activeSection === 'products' }">{{ ui('Was wir tun', 'What we do') }}</a>
           <a href="#services" :class="{ active: activeSection === 'services' }">{{ t(3) }}</a>
           <a href="#reach" :class="{ active: activeSection === 'reach' }">{{ t(4) }}</a>
-          <a href="#faq" :class="{ active: activeSection === 'faq' }">FAQ</a>
         </nav>
-        <div class="language-switch" :aria-label="isDe ? 'Sprache' : 'Language'">
+        <div class="language-switch" :aria-label="ui('Sprache', 'Language')">
           <NuxtLink
             :to="languageUrl('en')"
-            :aria-current="!isDe ? 'page' : undefined"
+            :aria-current="locale === 'en' ? 'page' : undefined"
             lang="en"
             aria-label="English"
           >EN</NuxtLink>
@@ -37,12 +36,13 @@
             lang="de"
             aria-label="Deutsch"
           >DE</NuxtLink>
+          <NuxtLink :to="languageUrl('fa')" :aria-current="isFa ? 'page' : undefined" lang="fa" aria-label="فارسی">فارسی</NuxtLink>
         </div>
         <a class="button small" href="#contact">{{ t(5) }}</a>
         <button
           type="button"
           class="menu-toggle"
-          :aria-label="menuOpen ? (isDe ? 'Menü schließen' : 'Close menu') : (isDe ? 'Menü öffnen' : 'Open menu')"
+          :aria-label="menuOpen ? (ui('Menü schließen', 'Close menu')) : (ui('Menü öffnen', 'Open menu'))"
           :aria-expanded="menuOpen"
           @click="menuOpen = !menuOpen"
           aria-controls="navigation"
@@ -69,9 +69,7 @@
           class="hero-art"
           role="img"
           :aria-label="
-            isDe
-              ? 'Handelsrouten zwischen Deutschland, Zentralasien, Südasien und dem Nahen Osten'
-              : 'Trade routes connecting Germany with Central Asia, South Asia and the Middle East'
+            ui('Afghanistan als zentraler Knotenpunkt mit Handelsrouten nach Europa, in die USA, nach Zentralasien, Südasien und in den Nahen Osten', 'Afghanistan at the centre of trade routes connecting Europe, the USA, Central Asia, South Asia and the Middle East')
           "
         >
           <div class="art-top">{{ t(15) }}</div>
@@ -105,28 +103,35 @@
               <path d="m411 306 23-6 15 28-3 40-17-12-5-30ZM474 387l33-6 33 25-8 28-39 4-24-24Z" />
               <path d="m130 209 25 4 8 25-13 22-18-11-20 13-27-30Z" />
             </g>
-            <g stroke="#23a99f" stroke-width="1.6">
-              <path class="route" d="M291 221Q384 127 429 258" />
-              <path class="route delay" d="M291 221Q364 207 382 330" />
-              <path class="route delay2" d="M291 221Q331 196 350 280" />
+            <g class="trade-routes" stroke="#23a99f" stroke-width="1.8" stroke-linecap="round">
+              <path class="route" pathLength="240" d="M320 295Q303 207 263 196" />
+              <path class="route delay" pathLength="240" d="M320 295Q242 188 174 260" />
+              <path class="route delay2" pathLength="240" d="M320 295Q338 184 408 216" />
+              <path class="route" style="animation-delay:1.2s" pathLength="240" d="M320 295Q409 270 431 346" />
+              <path class="route" style="animation-delay:1.6s" pathLength="240" d="M320 295Q247 270 246 350" />
             </g>
             <g fill="#2cbab1" stroke="#fff" stroke-width="4">
-              <circle cx="291" cy="221" r="7" />
-              <circle cx="429" cy="258" r="7" />
-              <circle cx="382" cy="330" r="7" />
-              <circle cx="350" cy="280" r="7" />
+              <circle cx="263" cy="196" r="7" />
+              <circle cx="174" cy="260" r="7" />
+              <circle cx="408" cy="216" r="7" />
+              <circle cx="431" cy="346" r="7" />
+              <circle cx="246" cy="350" r="7" />
             </g>
-            <circle cx="291" cy="221" r="15" stroke="#2cbab1" opacity=".4" class="pulse" />
-            <g font-family="Arial,sans-serif" font-size="12" fill="#073456">
-              <rect x="162" y="183" width="114" height="36" rx="18" fill="white" />
-              <circle cx="180" cy="201" r="4" fill="#2cbab1" />
-              <text x="192" y="205">{{ t(16) }}</text>
-              <rect x="440" y="242" width="116" height="36" rx="18" fill="white" />
-              <text x="455" y="264">{{ t(17) }}</text>
-              <rect x="390" y="344" width="112" height="36" rx="18" fill="white" />
-              <text x="408" y="366">{{ t(18) }}</text>
-              <rect x="204" y="296" width="130" height="36" rx="18" fill="white" />
-              <text x="222" y="318">{{ t(19) }}</text>
+            <circle cx="320" cy="295" r="20" stroke="#2cbab1" opacity=".4" class="pulse" />
+            <circle cx="320" cy="295" r="11" fill="#073456" stroke="#fff" stroke-width="4" />
+            <g font-family="Arial,sans-serif" font-size="13" text-anchor="middle" fill="#073456">
+              <rect x="174" y="149" width="112" height="36" rx="18" fill="white" />
+              <text x="230" y="172">{{ ui('Europa', 'Europe') }}</text>
+              <rect x="68" y="238" width="88" height="36" rx="18" fill="white" />
+              <text x="112" y="261">{{ ui('USA', 'USA') }}</text>
+              <rect x="421" y="199" width="132" height="36" rx="18" fill="white" />
+              <text x="487" y="222">{{ t(17) }}</text>
+              <rect x="421" y="365" width="122" height="36" rx="18" fill="white" />
+              <text x="482" y="388">{{ t(18) }}</text>
+              <rect x="168" y="374" width="138" height="36" rx="18" fill="white" />
+              <text x="237" y="397">{{ t(19) }}</text>
+              <rect x="255" y="314" width="130" height="36" rx="18" fill="#073456" />
+              <text x="320" y="337" fill="white" font-weight="700">{{ ui('Afghanistan', 'Afghanistan') }}</text>
             </g>
             <g transform="translate(465 87) rotate(15)">
               <rect width="47" height="88" rx="23.5" fill="#073456" />
@@ -153,7 +158,7 @@
         </div>
       </div>
 
-      <section class="highlights" :aria-label="isDe ? 'Kennzahlen und Qualitätsstandards' : 'Key credentials and standards'">
+      <section class="highlights" :aria-label="ui('Kennzahlen und Qualitätsstandards', 'Key credentials and standards')">
         <div class="wrap highlights-grid">
           <div v-for="item in highlights" :key="item.label" class="highlight-card">
             <span class="highlight-value">{{ item.value }}</span>
@@ -196,12 +201,8 @@
               >
                 {{
                   servicesPaused
-                    ? isDe
-                      ? 'Animationen starten'
-                      : 'Play animations'
-                    : isDe
-                      ? 'Animationen pausieren'
-                      : 'Pause animations'
+                    ? ui('Animationen starten', 'Play animations')
+                    : ui('Animationen pausieren', 'Pause animations')
                 }}
               </button>
             </div>
@@ -212,7 +213,7 @@
               <ServiceScene kind="market" :locale="locale" :paused="servicesPaused" />
               <h3>{{ t(41) }}<br>{{ t(42) }}</h3>
               <p>{{ t(43) }}</p>
-              <ul class="service-tags" :aria-label="isDe ? 'Kernkompetenzen' : 'Key capabilities'">
+              <ul class="service-tags" :aria-label="ui('Kernkompetenzen', 'Key capabilities')">
                 <li v-for="tag in services[locale].market.tags" :key="tag">{{ tag }}</li>
               </ul>
               <button
@@ -229,7 +230,7 @@
               <ServiceScene kind="label" :locale="locale" :paused="servicesPaused" />
               <h3>{{ t(49) }}<br>{{ t(50) }}</h3>
               <p>{{ t(51) }}</p>
-              <ul class="service-tags" :aria-label="isDe ? 'Kernkompetenzen' : 'Key capabilities'">
+              <ul class="service-tags" :aria-label="ui('Kernkompetenzen', 'Key capabilities')">
                 <li v-for="tag in services[locale].label.tags" :key="tag">{{ tag }}</li>
               </ul>
               <button
@@ -246,7 +247,7 @@
               <ServiceScene kind="regulatory" :locale="locale" :paused="servicesPaused" />
               <h3>{{ t(54) }}<br>{{ t(55) }}</h3>
               <p>{{ t(56) }}</p>
-              <ul class="service-tags" :aria-label="isDe ? 'Kernkompetenzen' : 'Key capabilities'">
+              <ul class="service-tags" :aria-label="ui('Kernkompetenzen', 'Key capabilities')">
                 <li v-for="tag in services[locale].regulatory.tags" :key="tag">{{ tag }}</li>
               </ul>
               <button
@@ -270,7 +271,7 @@
             <div class="eyebrow">{{ t(58) }}</div>
             <h2>{{ t(59) }}<br>{{ t(60) }}</h2>
             <p>{{ t(61) }}</p>
-            <div class="region-tabs" role="tablist" :aria-label="isDe ? 'Unsere Regionen' : 'Our regions'">
+            <div class="region-tabs" role="tablist" :aria-label="ui('Unsere Regionen', 'Our regions')">
               <button
                 v-for="key in regionKeys"
                 :key="key"
@@ -322,12 +323,8 @@
             >
               {{
                 reachPaused
-                  ? isDe
-                    ? 'Animation starten'
-                    : 'Play animation'
-                  : isDe
-                    ? 'Animation pausieren'
-                    : 'Pause animation'
+                  ? ui('Animation starten', 'Play animation')
+                  : ui('Animation pausieren', 'Pause animation')
               }}
             </button>
           </div>
@@ -355,40 +352,36 @@
       </section>
 
       <PartnershipScene />
-      <FaqSection />
       <ContactForm />
     </main>
 
     <footer class="site-footer">
       <div class="wrap footer-main">
         <div class="footer-brand">
-          <a href="#top" :aria-label="isDe ? 'ALHADI PHARMA Startseite' : 'ALHADI PHARMA home'">
-            <img src="/assets/brand.svg" alt="ALHADI PHARMA" width="216" height="45" loading="lazy">
+          <a href="#top" :aria-label="ui('ALHADI PHARMA Startseite', 'ALHADI PHARMA home')">
+            <img src="/assets/brand.svg?v=20261229" alt="ALHADI PHARMA" width="1614" height="324" loading="lazy">
           </a>
           <p class="footer-tagline">{{ t(87) }}</p>
           <p class="footer-summary">
             {{
-              isDe
-                ? 'Beratung aus Hamburg für pharmazeutische Beschaffung, europäische Eigenmarken und Markteintritt in Zentralasien, Südasien und dem Nahen Osten.'
-                : 'Hamburg-based consultancy for pharmaceutical sourcing, European private labelling and market entry across Central Asia, South Asia and the Middle East.'
+              ui('Beratung mit Sitz in Afghanistan und Tochtergesellschaften in den USA und Deutschland für pharmazeutische Beschaffung, europäische Eigenmarken und Markteintritt in Zentralasien, Südasien und dem Nahen Osten.', 'Afghanistan-based consultancy with subsidiaries in the USA and Germany, supporting pharmaceutical sourcing, European private labelling and market entry across Central Asia, South Asia and the Middle East.')
             }}
           </p>
         </div>
 
         <div class="footer-col">
-          <h4>{{ isDe ? 'Navigation' : 'Navigation' }}</h4>
+          <h4>{{ ui('Navigation', 'Navigation') }}</h4>
           <ul>
             <li><a href="#about">{{ t(2) }}</a></li>
-            <li><a href="#products">{{ isDe ? 'Produkte' : 'Products' }}</a></li>
+            <li><a href="#products">{{ ui('Was wir tun', 'What we do') }}</a></li>
             <li><a href="#services">{{ t(3) }}</a></li>
-            <li><a href="#process">{{ isDe ? 'Unser Prozess' : 'Our process' }}</a></li>
+            <li><a href="#process">{{ ui('Unser Prozess', 'Our process') }}</a></li>
             <li><a href="#reach">{{ t(4) }}</a></li>
-            <li><a href="#faq">FAQ</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h4>{{ isDe ? 'Leistungen' : 'Services' }}</h4>
+          <h4>{{ ui('Leistungen', 'Services') }}</h4>
           <ul>
             <li>
               <button type="button" class="footer-link-btn" @click="openService('market')">
@@ -407,7 +400,7 @@
             </li>
             <li>
               <a href="/assets/alhadi-company-profile.docx" download>
-                {{ isDe ? 'Unternehmensprofil (DOCX)' : 'Company profile (DOCX)' }}
+                {{ ui('Unternehmensprofil (DOCX)', 'Company profile (DOCX)') }}
               </a>
             </li>
           </ul>
@@ -418,21 +411,23 @@
           <ul>
             <li><a href="mailto:info@alhadipharma.com">info@alhadipharma.com</a></li>
             <li><a href="tel:+491779250414">+49 177 9250414</a></li>
-            <li><span>Hamburg, {{ isDe ? 'Deutschland' : 'Germany' }}</span></li>
+            <li><span>{{ isFa ? 'هامبورگ، ' : 'Hamburg, ' }}{{ ui('Deutschland', 'Germany') }}</span></li>
             <li class="footer-lang">
-              <NuxtLink :to="languageUrl('en')" :aria-current="!isDe ? 'page' : undefined" lang="en">English</NuxtLink>
+              <NuxtLink :to="languageUrl('en')" :aria-current="locale === 'en' ? 'page' : undefined" lang="en">English</NuxtLink>
               <span aria-hidden="true">·</span>
               <NuxtLink :to="languageUrl('de')" :aria-current="isDe ? 'page' : undefined" lang="de">Deutsch</NuxtLink>
+              <span aria-hidden="true">·</span>
+              <NuxtLink :to="languageUrl('fa')" :aria-current="isFa ? 'page' : undefined" lang="fa">فارسی</NuxtLink>
             </li>
           </ul>
         </div>
       </div>
 
       <div class="wrap footer-bottom">
-        <span>© {{ year }} ALHADI PHARMA · {{ isDe ? 'Alle Rechte vorbehalten' : 'All rights reserved' }}</span>
+        <span>© {{ year }} ALHADI PHARMA · {{ ui('Alle Rechte vorbehalten', 'All rights reserved') }}</span>
         <div class="footer-bottom-links">
           <a href="#contact">{{ t(91) }}</a>
-          <a href="#top" class="back-top">{{ isDe ? 'Nach oben ↑' : 'Back to top ↑' }}</a>
+          <a href="#top" class="back-top">{{ ui('Nach oben ↑', 'Back to top ↑') }}</a>
         </div>
       </div>
     </footer>
@@ -448,7 +443,7 @@
         type="button"
         class="close-dialog"
         @click="serviceDialog?.close()"
-        :aria-label="isDe ? 'Details schließen' : 'Close details'"
+        :aria-label="ui('Details schließen', 'Close details')"
       >×</button>
       <div class="eyebrow">{{ t(34) }}</div>
       <h2 id="dialog-title">{{ currentService?.title }}</h2>
@@ -476,17 +471,17 @@ import { SITE_URL, SITE_NAME, OG_IMAGE_URL, seoMeta, buildStructuredData } from 
 
 const route = useRoute()
 const isDe = computed(() => route.path.replace(/\/$/, '') === '/de')
-const locale = computed<'en' | 'de'>(() => (isDe.value ? 'de' : 'en'))
+const { locale, isFa, ui, localizeData } = useSiteLanguage()
 const t = (index: number) => copy[locale.value][index]
-const languageUrl = (lang: string) => (lang === 'de' ? '/de/' : '/') + route.hash
+const languageUrl = (lang: string) => (lang === 'en' ? '/' : `/${lang}/`) + route.hash
 
-const regionKeys = ['central', 'south', 'middle'] as const
+const regionKeys = ['europe', 'usa', 'central', 'south', 'middle'] as const
 const menuOpen = ref(false)
 const isScrolled = ref(false)
 const activeSection = ref<string>('')
 const servicesPaused = ref(false)
 const reachPaused = ref(false)
-const region = ref<'central' | 'south' | 'middle'>('central')
+const region = ref<(typeof regionKeys)[number]>('central')
 const serviceDialog = ref<HTMLDialogElement | null>(null)
 const activeService = ref<'market' | 'label' | 'regulatory' | null>(null)
 const currentService = computed(() => (activeService.value ? services[locale.value][activeService.value] : null))
@@ -502,21 +497,21 @@ const contactDraft = useState('contact-draft', () => ({
 }))
 const topicPulse = useState('contact-topic-pulse', () => false)
 
-const highlights = computed(() =>
+const highlights = computed(() => localizeData(
   isDe.value
     ? [
         { value: 'Seit 2008', label: 'Branchen- & Vertriebserfahrung' },
-        { value: 'Hamburg, DE', label: 'Europäische Compliance & Steuerung' },
+        { value: 'Hamburg, DE', label: 'Europäische Compliance & deutsche Tochtergesellschaft' },
         { value: 'WHO / EU-GMP', label: 'Geprüfte Hersteller & CoA-Dokumentation' },
-        { value: '3 Kernregionen', label: 'Zentralasien (GUS), Südasien & Naher Osten' }
+        { value: '5 verbundene Märkte', label: 'Europa, USA, Zentralasien, Südasien & Naher Osten' }
       ]
     : [
         { value: 'Since 2008', label: 'Healthcare & distribution heritage' },
-        { value: 'Hamburg, DE', label: 'European compliance & headquarters' },
+        { value: 'Hamburg, DE', label: 'European compliance & German subsidiary' },
         { value: 'WHO / EU-GMP', label: 'Verified facilities & batch CoAs' },
-        { value: '3 Core Regions', label: 'Central Asia (CIS), South Asia & Middle East' }
+        { value: '5 Connected Markets', label: 'Europe, USA, Central Asia, South Asia & Middle East' }
       ]
-)
+))
 
 function openService(key: 'market' | 'label' | 'regulatory') {
   activeService.value = key
@@ -554,14 +549,14 @@ function onBackdrop(event: MouseEvent) {
 function onTabKey(event: KeyboardEvent, key: string) {
   const index = regionKeys.indexOf(key as (typeof regionKeys)[number])
   const next =
-    event.key === 'ArrowRight'
-      ? (index + 1) % 3
-      : event.key === 'ArrowLeft'
-        ? (index + 2) % 3
+    event.key === (isFa.value ? 'ArrowLeft' : 'ArrowRight')
+      ? (index + 1) % regionKeys.length
+      : event.key === (isFa.value ? 'ArrowRight' : 'ArrowLeft')
+        ? (index + regionKeys.length - 1) % regionKeys.length
         : event.key === 'Home'
           ? 0
           : event.key === 'End'
-            ? 2
+            ? regionKeys.length - 1
             : -1
   if (next < 0) return
   event.preventDefault()
@@ -571,11 +566,11 @@ function onTabKey(event: KeyboardEvent, key: string) {
 
 useHead(() => {
   const meta = seoMeta[locale.value]
-  const pageUrl = `${SITE_URL}${isDe.value ? '/de/' : '/'}`
+  const pageUrl = `${SITE_URL}${locale.value === 'en' ? '/' : `/${locale.value}/`}`
   const structuredData = buildStructuredData(locale.value)
 
   return {
-    htmlAttrs: { lang: locale.value },
+    htmlAttrs: { lang: locale.value, dir: isFa.value ? 'rtl' : 'ltr' },
     title: meta.title,
     meta: [
       { name: 'description', content: meta.description },
@@ -586,7 +581,7 @@ useHead(() => {
       { property: 'og:description', content: meta.description },
       { property: 'og:url', content: pageUrl },
       { property: 'og:locale', content: meta.ogLocale },
-      { property: 'og:locale:alternate', content: meta.ogLocaleAlternate },
+      ...(['en', 'de', 'fa'] as const).filter(lang => lang !== locale.value).map(lang => ({ property: 'og:locale:alternate', content: seoMeta[lang].ogLocale })),
       { property: 'og:image', content: OG_IMAGE_URL },
       { property: 'og:image:width', content: '1536' },
       { property: 'og:image:height', content: '1024' },
@@ -601,6 +596,7 @@ useHead(() => {
       { rel: 'canonical', href: pageUrl },
       { rel: 'alternate', hreflang: 'en', href: `${SITE_URL}/` },
       { rel: 'alternate', hreflang: 'de', href: `${SITE_URL}/de/` },
+      { rel: 'alternate', hreflang: 'fa', href: `${SITE_URL}/fa/` },
       { rel: 'alternate', hreflang: 'x-default', href: `${SITE_URL}/` }
     ],
     script: [
@@ -635,7 +631,7 @@ onMounted(() => {
     },
     { rootMargin: '-35% 0px -55% 0px' }
   )
-  ;['about', 'products', 'services', 'reach', 'faq'].forEach((id) => {
+  ;['about', 'products', 'services', 'reach'].forEach((id) => {
     const el = document.getElementById(id)
     if (el) spyObserver?.observe(el)
   })

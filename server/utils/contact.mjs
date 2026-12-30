@@ -61,7 +61,7 @@ export async function handleContact(request, env = {}, dependencies = {}) {
  if (await rateLimited(request, dependencies.now?.() ?? Date.now(), apiKey)) return reply(429, 'rate_limited', {'retry-after':'900'});
  const id = typeof body.requestId === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(body.requestId) ? body.requestId : crypto.randomUUID();
  const topic = topics[body.service];
- const details = `Name: ${name}\nEmail: ${email}\nCompany: ${company || 'Not provided'}\nService: ${topic}\nLanguage: ${body.locale === 'de' ? 'German' : 'English'}\n\n${message}`;
+ const details = `Name: ${name}\nEmail: ${email}\nCompany: ${company || 'Not provided'}\nService: ${topic}\nLanguage: ${body.locale === 'fa' ? 'Persian' : body.locale === 'de' ? 'German' : 'English'}\n\n${message}`;
  const payload = {
   sender: {email:sender, name:'ALHADI PHARMA'},
   to: [{email:recipient, name:'ALHADI PHARMA'}],

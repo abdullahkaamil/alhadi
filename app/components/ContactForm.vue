@@ -2,37 +2,35 @@
   <section id="contact" class="contact enquiry-section" aria-labelledby="contact-heading">
     <div class="wrap enquiry-grid">
       <div class="enquiry-copy">
-        <div class="eyebrow">{{ de ? 'GEMEINSAM VORANKOMMEN' : 'LET’S MOVE FORWARD, TOGETHER' }}</div>
+        <div class="eyebrow">{{ ui('GEMEINSAM VORANKOMMEN', 'LET’S MOVE FORWARD, TOGETHER') }}</div>
         <h2 id="contact-heading">
-          {{ de ? 'Ihr nächster Markt.' : 'Your next market.' }}<br>
-          <span>{{ de ? 'Unser gemeinsames Ziel.' : 'Our shared ambition.' }}</span>
+          {{ ui('Ihr nächster Markt.', 'Your next market.') }}<br>
+          <span>{{ ui('Unser gemeinsames Ziel.', 'Our shared ambition.') }}</span>
         </h2>
         <p>
           {{
-            de
-              ? 'Erzählen Sie uns von Ihrem Vorhaben. Wir unterstützen Sie bei Beschaffung, Eigenmarken und Markteintritt.'
-              : 'Tell us what you’re working on. We can help with sourcing, private labelling and your next market.'
+            ui('Erzählen Sie uns von Ihrem Vorhaben. Wir unterstützen Sie bei Beschaffung, Eigenmarken und Markteintritt.', 'Tell us what you’re working on. We can help with sourcing, private labelling and your next market.')
           }}
         </p>
         <address class="enquiry-contact">
           <a href="mailto:info@alhadipharma.com">info@alhadipharma.com</a>
           <a href="tel:+491779250414">+49 177 9250414</a>
-          <span>Hamburg, {{ de ? 'Deutschland' : 'Germany' }}</span>
+          <span>{{ isFa ? 'هامبورگ، ' : 'Hamburg, ' }}{{ ui('Deutschland', 'Germany') }}</span>
         </address>
         <div class="enquiry-signoff">
           <span aria-hidden="true">+</span>
-          {{ de ? 'Globale Perspektive. Persönlicher Kontakt.' : 'Global perspective. A personal connection.' }}
+          {{ ui('Globale Perspektive. Persönlicher Kontakt.', 'Global perspective. A personal connection.') }}
         </div>
       </div>
 
       <form class="enquiry-form" @submit.prevent="submit" :aria-busy="sending">
         <div class="form-heading">
-          <h3>{{ de ? 'Lassen Sie uns ins Gespräch kommen.' : 'Let’s start a conversation.' }}</h3>
-          <span>{{ de ? '* Pflichtfelder' : '* Required fields' }}</span>
+          <h3>{{ ui('Lassen Sie uns ins Gespräch kommen.', 'Let’s start a conversation.') }}</h3>
+          <span>{{ ui('* Pflichtfelder', '* Required fields') }}</span>
         </div>
         <div class="form-row">
           <div class="form-field">
-            <label for="contact-name">{{ de ? 'Ihr Name' : 'Your name' }} <span aria-hidden="true">*</span></label>
+            <label for="contact-name">{{ ui('Ihr Name', 'Your name') }} <span aria-hidden="true">*</span></label>
             <input
               id="contact-name"
               v-model="form.name"
@@ -44,11 +42,12 @@
             >
           </div>
           <div class="form-field">
-            <label for="contact-email">{{ de ? 'E-Mail-Adresse' : 'Email address' }} <span aria-hidden="true">*</span></label>
+            <label for="contact-email">{{ ui('E-Mail-Adresse', 'Email address') }} <span aria-hidden="true">*</span></label>
             <input
               id="contact-email"
               v-model="form.email"
               name="email"
+              dir="ltr"
               type="email"
               autocomplete="email"
               required
@@ -60,7 +59,7 @@
         <div class="form-row">
           <div class="form-field">
             <label for="contact-company">
-              {{ de ? 'Unternehmen' : 'Company' }} <small>{{ de ? '(optional)' : '(optional)' }}</small>
+              {{ ui('Unternehmen', 'Company') }} <small>{{ ui('(optional)', '(optional)') }}</small>
             </label>
             <input
               id="contact-company"
@@ -72,22 +71,22 @@
             >
           </div>
           <div class="form-field">
-            <label for="contact-service">{{ de ? 'Wobei können wir helfen?' : 'How can we help?' }}</label>
+            <label for="contact-service">{{ ui('Wobei können wir helfen?', 'How can we help?') }}</label>
             <div class="select-wrap" :class="{ highlighted: topicPulse }">
               <select id="contact-service" v-model="form.service" name="service" :disabled="sending">
-                <option value="general">{{ de ? 'Allgemeine Anfrage' : 'General enquiry' }}</option>
-                <option value="market">{{ de ? 'Markteintritt & Beschaffung' : 'Market entry & sourcing' }}</option>
-                <option value="label">{{ de ? 'Europäische Eigenmarken' : 'European private labelling' }}</option>
-                <option value="regulatory">{{ de ? 'Regulatory Affairs' : 'Regulatory affairs' }}</option>
+                <option value="general">{{ ui('Allgemeine Anfrage', 'General enquiry') }}</option>
+                <option value="market">{{ ui('Markteintritt & Beschaffung', 'Market entry & sourcing') }}</option>
+                <option value="label">{{ ui('Europäische Eigenmarken', 'European private labelling') }}</option>
+                <option value="regulatory">{{ ui('Regulatory Affairs', 'Regulatory affairs') }}</option>
               </select>
             </div>
           </div>
         </div>
         <div class="form-field">
           <div class="field-label-row">
-            <label for="contact-message">{{ de ? 'Ihre Nachricht' : 'Your message' }} <span aria-hidden="true">*</span></label>
+            <label for="contact-message">{{ ui('Ihre Nachricht', 'Your message') }} <span aria-hidden="true">*</span></label>
             <span v-if="form.message.length > 0 && form.message.trim().length < 10" class="field-hint">
-              {{ de ? 'Mindestens 10 Zeichen' : 'At least 10 characters' }}
+              {{ ui('Mindestens 10 Zeichen', 'At least 10 characters') }}
             </span>
           </div>
           <textarea
@@ -100,14 +99,12 @@
             rows="5"
             :disabled="sending"
             :placeholder="
-              de
-                ? 'Beschreiben Sie Ihr Produkt, Ihren Zielmarkt oder Ihr Vorhaben …'
-                : 'Tell us about your product, target market or project …'
+              ui('Beschreiben Sie Ihr Produkt, Ihren Zielmarkt oder Ihr Vorhaben …', 'Tell us about your product, target market or project …')
             "
           ></textarea>
         </div>
         <div class="form-trap" aria-hidden="true">
-          <label for="contact-website">Website</label>
+          <label for="contact-website">{{ ui('Website', 'Website') }}</label>
           <input
             id="contact-website"
             v-model="form.website"
@@ -119,16 +116,12 @@
         </div>
         <p class="enquiry-privacy">
           {{
-            de
-              ? 'Wir verwenden Ihre Angaben ausschließlich zur Beantwortung Ihrer Anfrage.'
-              : 'We’ll use your details solely to respond to this enquiry.'
+            ui('Wir verwenden Ihre Angaben ausschließlich zur Beantwortung Ihrer Anfrage.', 'We’ll use your details solely to respond to this enquiry.')
           }}
         </p>
         <p v-if="status === 'success'" class="form-feedback success" role="status">
           {{
-            de
-              ? 'Vielen Dank! Ihre Nachricht wurde übermittelt. Unser Team meldet sich bei Ihnen.'
-              : 'Thank you! Your enquiry has been submitted. Our team will be in touch.'
+            ui('Vielen Dank! Ihre Nachricht wurde übermittelt. Unser Team meldet sich bei Ihnen.', 'Thank you! Your enquiry has been submitted. Our team will be in touch.')
           }}
         </p>
         <p v-if="status === 'error'" class="form-feedback error" role="alert">
@@ -138,12 +131,8 @@
           <span v-if="sending" class="form-spinner" aria-hidden="true"></span>
           {{
             sending
-              ? de
-                ? 'Wird gesendet …'
-                : 'Sending …'
-              : de
-                ? 'Anfrage senden'
-                : 'Send enquiry'
+              ? ui('Wird gesendet …', 'Sending …')
+              : ui('Anfrage senden', 'Send enquiry')
           }}
         </button>
       </form>
@@ -152,6 +141,7 @@
 </template>
 
 <script setup lang="ts">
+const { locale, isFa, ui, localizeData } = useSiteLanguage()
 const route = useRoute()
 const de = computed(() => route.path.startsWith('/de'))
 // Keep an unfinished enquiry when visitors change language; never persist it to disk.
@@ -171,16 +161,10 @@ const topicPulse = useState('contact-topic-pulse', () => false)
 
 const errorText = computed(() =>
   errorCode.value === 'rate_limited'
-    ? de.value
-      ? 'Bitte versuchen Sie es in 15 Minuten erneut oder schreiben Sie uns direkt an'
-      : 'Please try again in 15 minutes, or email us directly at'
+    ? ui('Bitte versuchen Sie es in 15 Minuten erneut oder schreiben Sie uns direkt an', 'Please try again in 15 minutes, or email us directly at')
     : errorCode.value === 'invalid_fields'
-      ? de.value
-        ? 'Bitte prüfen Sie Ihre Angaben und versuchen Sie es erneut. Sie erreichen uns auch unter'
-        : 'Please check your details and try again. You can also reach us at'
-      : de.value
-        ? 'Ihre Nachricht konnte gerade nicht gesendet werden. Bitte versuchen Sie es später erneut oder schreiben Sie uns an'
-        : 'We couldn’t send your message just now. Please try again later or email us at'
+      ? ui('Bitte prüfen Sie Ihre Angaben und versuchen Sie es erneut. Sie erreichen uns auch unter', 'Please check your details and try again. You can also reach us at')
+      : ui('Ihre Nachricht konnte gerade nicht gesendet werden. Bitte versuchen Sie es später erneut oder schreiben Sie uns an', 'We couldn’t send your message just now. Please try again later or email us at')
 )
 
 async function submit() {
@@ -192,7 +176,7 @@ async function submit() {
     const response = await fetch('/api/contact', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ ...form.value, locale: de.value ? 'de' : 'en', requestId: requestId.value }),
+      body: JSON.stringify({ ...form.value, locale: locale.value, requestId: requestId.value }),
       signal: AbortSignal.timeout(18000)
     })
     const result = await response.json()
