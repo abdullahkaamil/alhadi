@@ -1,0 +1,21 @@
+html[lang="fa"] { --font: 'Vazirmatn', sans-serif; }
+html[lang="fa"] body, html[lang="fa"] button, html[lang="fa"] input, html[lang="fa"] select, html[lang="fa"] textarea { font-family: 'Vazirmatn', sans-serif; }
+html[lang="fa"] h1, html[lang="fa"] h2, html[lang="fa"] h3, html[lang="fa"] .eyebrow { letter-spacing: 0; }
+html[lang="fa"] p { line-height: 2; }
+html[lang="fa"] .hero h1 { font-size: clamp(2.4rem, 4vw, 3.8rem); line-height: 1.65; }
+html[lang="fa"] .eyebrow { line-height: 1.9; }
+html[lang="fa"] .hero-copy, html[lang="fa"] .about-copy, html[lang="fa"] .service, html[lang="fa"] .product-copy, html[lang="fa"] .story-copy, html[lang="fa"] .partnership-copy, html[lang="fa"] .enquiry-form, html[lang="fa"] .enquiry-copy { text-align: start; }
+html[lang="fa"] .globe, html[lang="fa"] .reach-scene, html[lang="fa"] .partnership-art, html[lang="fa"] .service-art, html[lang="fa"] .brand { direction: ltr; }
+html[lang="fa"] .globe text, html[lang="fa"] .reach-scene-label, html[lang="fa"] .scene-tag, html[lang="fa"] .brand-swatch, html[lang="fa"] .dossier-checklist { font-family: 'Vazirmatn', sans-serif; }
+html[lang="fa"] .globe text { direction: rtl; unicode-bidi: plaintext; }
+html[lang="fa"] .scene-tag, html[lang="fa"] .reach-scene-label { direction: rtl; }
+html[lang="fa"] .product-category h3 { font-size: 1.5rem; line-height: 1.7; hyphens: none; }
+html[lang="fa"] .product-focus { font-size: .875rem; line-height: 2; }
+html[lang="fa"] .select-wrap:after { right: auto; left: 15px; }
+html[lang="fa"] .form-field select { padding-right: 12px; padding-left: 34px; }
+html[lang="fa"] a[href^="tel:"], html[lang="fa"] a[href^="mailto:"], html[lang="fa"] input[type="email"] { direction: ltr; unicode-bidi: isolate; }
+html[lang="fa"] .language-switch { direction: ltr; }
+html[lang="fa"] .journey-step-caption, html[lang="fa"] .reach-scene-caption, html[lang="fa"] .brand-swatch>span { letter-spacing: 0; }
+.region-tabs { flex-wrap: wrap; }
+@media (min-width: 761px) { html[lang="fa"] .header { gap: 16px; } html[lang="fa"] .header nav { gap: 18px; } }
+@media (max-width: 760px) { html[lang="fa"] .hero h1 { font-size: 2.4rem; } .language-switch { gap: 4px; } .language-switch a { padding-inline: 5px; } html[lang="fa"] .header nav { left: 0; right: 0; } }
