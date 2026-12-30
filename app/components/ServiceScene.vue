@@ -3,22 +3,23 @@
   <div class="service-character" :style="{backgroundPosition: position+'% center'}"></div>
   <template v-if="kind === 'market'">
    <svg class="service-links" viewBox="0 0 360 280" fill="none"><path d="M46 69Q180 9 311 81M46 69Q30 174 96 217M311 81Q348 168 276 225"/><circle cx="46" cy="69" r="5"/><circle cx="311" cy="81" r="5"/></svg>
-   <span class="scene-tag scene-tag-top"><i>+</i>{{ de ? 'Lokale Partner' : 'Local partners' }}</span>
-   <span class="scene-tag scene-tag-bottom"><i>✓</i>{{ de ? 'Gemeinsam vorankommen' : 'Moving forward together' }}</span>
+   <span class="scene-tag scene-tag-top"><i>+</i>{{ ui('Lokale Partner', 'Local partners') }}</span>
+   <span class="scene-tag scene-tag-bottom"><i>✓</i>{{ ui('Gemeinsam vorankommen', 'Moving forward together') }}</span>
   </template>
   <template v-else-if="kind === 'label'">
-   <div class="brand-swatch"><span>{{ de ? 'IHRE MARKE' : 'YOUR BRAND' }}</span><div><i></i><i></i><i></i></div></div>
+   <div class="brand-swatch"><span>{{ ui('IHRE MARKE', 'YOUR BRAND') }}</span><div><i></i><i></i><i></i></div></div>
    <span class="scene-capsule capsule-one"></span><span class="scene-capsule capsule-two"></span>
-   <span class="scene-tag scene-tag-bottom"><i>+</i>{{ de ? 'In Europa entwickelt' : 'Developed in Europe' }}</span>
+   <span class="scene-tag scene-tag-bottom"><i>+</i>{{ ui('In Europa entwickelt', 'Developed in Europe') }}</span>
   </template>
   <template v-else>
    <span class="scene-tag scene-tag-top dossier-tag">CTD / ACTD</span>
-   <div class="dossier-checklist"><span><i>✓</i>{{ de ? 'Dossier' : 'Dossier' }}</span><span><i>✓</i>{{ de ? 'Prüfung' : 'Review' }}</span><span><i>✓</i>{{ de ? 'Registrierung' : 'Registration' }}</span></div>
+   <div class="dossier-checklist"><span><i>✓</i>{{ ui('Dossier', 'Dossier') }}</span><span><i>✓</i>{{ ui('Prüfung', 'Review') }}</span><span><i>✓</i>{{ ui('Registrierung', 'Registration') }}</span></div>
   </template>
  </div>
 </template>
 <script setup lang="ts">
-const props = defineProps<{kind:'market'|'label'|'regulatory';locale:'en'|'de';paused:boolean}>()
+const { locale, isFa, ui, localizeData } = useSiteLanguage()
+const props = defineProps<{kind:'market'|'label'|'regulatory';locale:'en'|'de'|'fa';paused:boolean}>()
 const de = computed(() => props.locale === 'de')
 const position = computed(() => props.kind === 'market' ? 100 : props.kind === 'label' ? 0 : 100/3)
 </script>

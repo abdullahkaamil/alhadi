@@ -1,112 +1,35 @@
 <template>
-  <div
-    class="reach-scene"
-    :class="['region-' + region, { 'scene-paused': paused }]"
-    role="region"
-    :aria-label="
-      de
-        ? 'Interaktive Karte der Lieferverbindungen zwischen Deutschland und ' + regionName
-        : 'Interactive supply route graphic connecting Germany with ' + regionName
-    "
-  >
+  <div class="reach-scene" :class="['region-' + region, { 'scene-paused': paused }]" role="region" :aria-label="ui('Handelsrouten von Afghanistan nach ', 'Trade routes from Afghanistan to ') + regionName">
     <div class="reach-scene-frame">
-      <img
-        src="/assets/market-coordinator.png"
-        :alt="
-          de
-            ? '3D-Illustration eines Pharma-Handelskoordinators neben einem Globus mit Lieferverbindungen von Deutschland nach Zentralasien, Südasien und in den Nahen Osten'
-            : '3D pharmaceutical trade coordinator beside a globe illustrating supply connections from Germany to Central Asia, South Asia and the Middle East'
-        "
-        width="1024"
-        height="1024"
-        loading="lazy"
-      >
+      <img src="/assets/market-coordinator.png" :alt="ui('3D-Koordinator des Pharmahandels mit Lieferverbindungen von Afghanistan nach Europa, in die USA, nach Zentralasien, Südasien und in den Nahen Osten', '3D pharmaceutical trade coordinator beside a globe illustrating supply connections from Afghanistan to Europe, the USA, Central Asia, South Asia and the Middle East')" width="1024" height="1024" loading="lazy">
     </div>
     <svg class="reach-connections" viewBox="0 0 600 600" fill="none" aria-hidden="true">
-      <path
-        class="route-base"
-        d="M94 118Q349 -4 510 153M94 118Q573 93 498 485M94 118Q8 324 129 480"
-      />
-      <path :key="region" class="route-active" :d="routePath" />
-      <g class="origin-node">
-        <circle cx="94" cy="118" r="10" fill="#073456" />
-        <circle cx="94" cy="118" r="4" fill="#7dd5c4" />
-      </g>
-      <g
-        class="destination-node"
-        :style="{ transform: 'translate(' + destination.x + 'px,' + destination.y + 'px)' }"
-      >
-        <circle class="destination-halo" r="17" />
-        <circle r="8" fill="#e6fff6" />
-        <circle r="4" fill="#2cbab1" />
+      <path v-for="(node, key) in destinations" :key="key" class="route-base" :d="node.path" />
+      <path :key="region" class="route-active" :d="destinations[region].path" />
+      <g class="origin-node"><circle cx="94" cy="118" r="10" fill="#073456"/><circle cx="94" cy="118" r="4" fill="#7dd5c4"/></g>
+      <g class="destination-node" :style="{ transform: 'translate(' + destinations[region].x + 'px,' + destinations[region].y + 'px)' }">
+        <circle class="destination-halo" r="17"/><circle r="8" fill="#e6fff6"/><circle r="4" fill="#2cbab1"/>
       </g>
     </svg>
-    <span class="reach-scene-label origin-label">
-      <span class="label-medical" aria-hidden="true">+</span>{{ de ? 'Deutschland' : 'Germany' }}
-    </span>
-    <button
-      type="button"
-      class="reach-scene-label region-label central-label"
-      :class="{ selected: region === 'central' }"
-      :aria-pressed="region === 'central'"
-      @click="$emit('select', 'central')"
-    >
-      {{ de ? 'Zentralasien' : 'Central Asia' }}
-    </button>
-    <button
-      type="button"
-      class="reach-scene-label region-label south-label"
-      :class="{ selected: region === 'south' }"
-      :aria-pressed="region === 'south'"
-      @click="$emit('select', 'south')"
-    >
-      {{ de ? 'Südasien' : 'South Asia' }}
-    </button>
-    <button
-      type="button"
-      class="reach-scene-label region-label middle-label"
-      :class="{ selected: region === 'middle' }"
-      :aria-pressed="region === 'middle'"
-      @click="$emit('select', 'middle')"
-    >
-      {{ de ? 'Naher Osten' : 'Middle East' }}
-    </button>
-    <span class="reach-scene-caption">
-      {{ de ? 'MENSCHEN VERBINDEN. MÄRKTE ERSCHLIESSEN.' : 'CONNECTING PEOPLE. OPENING MARKETS.' }}
-    </span>
+    <span class="reach-scene-label origin-label"><span class="label-medical" aria-hidden="true">+</span>{{ ui('Afghanistan', 'Afghanistan') }}</span>
+    <button v-for="(node, key) in destinations" :key="key" type="button" class="reach-scene-label region-label" :class="[key + '-label', { selected: region === key }]" :aria-pressed="region === key" @click="$emit('select', key)">{{ ui(node.de, node.en) }}</button>
+    <span class="reach-scene-caption">{{ ui('MENSCHEN VERBINDEN. MÄRKTE ERSCHLIESSEN.', 'CONNECTING PEOPLE. OPENING MARKETS.') }}</span>
   </div>
 </template>
-
 <script setup lang="ts">
-const props = defineProps<{ locale: 'en' | 'de'; region: 'central' | 'south' | 'middle'; paused: boolean }>()
-defineEmits<{ (e: 'select', region: 'central' | 'south' | 'middle'): void }>()
-const de = computed(() => props.locale === 'de')
-const routePath = computed(
-  () =>
-    ({
-      central: 'M94 118Q349 -4 510 153',
-      south: 'M94 118Q573 93 498 485',
-      middle: 'M94 118Q8 324 129 480'
-    })[props.region]
-)
-const destination = computed(
-  () =>
-    ({
-      central: { x: 510, y: 153 },
-      south: { x: 498, y: 485 },
-      middle: { x: 129, y: 480 }
-    })[props.region]
-)
-const regionName = computed(
-  () =>
-    ({
-      central: de.value ? 'Zentralasien' : 'Central Asia',
-      south: de.value ? 'Südasien' : 'South Asia',
-      middle: de.value ? 'Naher Osten' : 'Middle East'
-    })[props.region]
-)
+const { ui } = useSiteLanguage()
+type Region = 'europe' | 'usa' | 'central' | 'south' | 'middle'
+const props = defineProps<{ locale: 'en' | 'de' | 'fa'; region: Region; paused: boolean }>()
+defineEmits<{ (e: 'select', region: Region): void }>()
+const destinations = {
+  europe: { en: 'Europe', de: 'Europa', x: 310, y: 65, path: 'M94 118Q173 4 310 65' },
+  usa: { en: 'USA', de: 'USA', x: 510, y: 153, path: 'M94 118Q349 -4 510 153' },
+  central: { en: 'Central Asia', de: 'Zentralasien', x: 498, y: 485, path: 'M94 118Q573 93 498 485' },
+  south: { en: 'South Asia', de: 'Südasien', x: 300, y: 535, path: 'M94 118Q490 290 300 535' },
+  middle: { en: 'Middle East', de: 'Naher Osten', x: 129, y: 480, path: 'M94 118Q8 324 129 480' }
+} as const
+const regionName = computed(() => ui(destinations[props.region].de, destinations[props.region].en))
 </script>
-
 <style scoped>
 .reach-scene {
   width: 100%;
@@ -204,17 +127,13 @@ const regionName = computed(
   line-height: 0.7;
   color: #269f8d;
 }
-.central-label {
-  top: 22%;
-  right: -2%;
-}
-.south-label {
-  bottom: 15%;
-  right: -1%;
-}
+.europe-label { top: 5%; left: 43%; }
+.usa-label { top: 22%; right: 0; }
+.central-label { bottom: 17%; right: 0; }
+.south-label { bottom: 8%; left: 42%; }
 .middle-label {
   bottom: 16%;
-  left: -1%;
+  left: 0;
 }
 .region-label.selected {
   background: #7dd5c4;
@@ -288,7 +207,7 @@ const regionName = computed(
     right: 0;
   }
   .south-label {
-    right: 0;
+    right: auto;
   }
   .middle-label {
     left: 0;

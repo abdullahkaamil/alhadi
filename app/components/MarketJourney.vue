@@ -3,23 +3,21 @@
     <div class="wrap">
       <div class="section-heading reveal">
         <div>
-          <div class="eyebrow">{{ de ? 'VON DER QUELLE BIS ZUM MARKT' : 'FROM SOURCE TO MARKET' }}</div>
+          <div class="eyebrow">{{ ui('VON DER QUELLE BIS ZUM MARKT', 'FROM SOURCE TO MARKET') }}</div>
           <h2 id="journey-heading">
-            {{ de ? 'Komplexe Wege.' : 'Complex journeys.' }}<br>
-            <span>{{ de ? 'Ein klarer Prozess.' : 'One clear process.' }}</span>
+            {{ ui('Komplexe Wege.', 'Complex journeys.') }}<br>
+            <span>{{ ui('Ein klarer Prozess.', 'One clear process.') }}</span>
           </h2>
         </div>
         <p>
           {{
-            de
-              ? 'Wir verbinden Menschen, Produkte und Anforderungen – Schritt für Schritt.'
-              : 'Connecting people, products and requirements. Every step of the way.'
+            ui('Wir verbinden Menschen, Produkte und Anforderungen – Schritt für Schritt.', 'Connecting people, products and requirements. Every step of the way.')
           }}
         </p>
       </div>
       <div class="journey-stage" :class="['stage-' + active, { 'is-paused': paused }]">
         <div class="journey-stage-header">
-          <span>{{ de ? 'IHR WEG ZUM MARKT' : 'YOUR ROUTE TO MARKET' }}</span>
+          <span>{{ ui('IHR WEG ZUM MARKT', 'YOUR ROUTE TO MARKET') }}</span>
           <button
             type="button"
             class="motion-control"
@@ -28,19 +26,15 @@
           >
             {{
               paused
-                ? de
-                  ? 'Animation starten'
-                  : 'Play animation'
-                : de
-                  ? 'Animation pausieren'
-                  : 'Pause animation'
+                ? ui('Animation starten', 'Play animation')
+                : ui('Animation pausieren', 'Pause animation')
             }}
           </button>
         </div>
         <div
           class="journey-scenes"
           role="tablist"
-          :aria-label="de ? 'Phasen des Markteintritts' : 'Market entry stages'"
+          :aria-label="ui('Phasen des Markteintritts', 'Market entry stages')"
         >
           <button
             v-for="(step, index) in steps"
@@ -94,11 +88,12 @@
 </template>
 
 <script setup lang="ts">
+const { locale, isFa, ui, localizeData } = useSiteLanguage()
 const route = useRoute()
 const de = computed(() => route.path.startsWith('/de'))
 const active = ref(0)
 const paused = ref(false)
-const steps = computed(() =>
+const steps = computed(() => localizeData(
   de.value
     ? [
         {
@@ -152,16 +147,16 @@ const steps = computed(() =>
             'Local market understanding and reliable relationships lay the foundation for a sustainable market presence.'
         }
       ]
-)
+))
 function choose(index: number) {
   active.value = index
   paused.value = true
 }
 function onKey(event: KeyboardEvent, index: number) {
   const next =
-    event.key === 'ArrowRight'
+    event.key === (isFa.value ? 'ArrowLeft' : 'ArrowRight')
       ? (index + 1) % 4
-      : event.key === 'ArrowLeft'
+      : event.key === (isFa.value ? 'ArrowRight' : 'ArrowLeft')
         ? (index + 3) % 4
         : event.key === 'Home'
           ? 0

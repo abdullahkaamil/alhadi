@@ -1,9 +1,10 @@
-export const services = {
+import { persianData } from '~/utils/persian'
+const primaryServices = {
   en: {
     market: {
       title: 'Market entry & global sourcing',
-      intro: 'A clear path from manufacturing capability to regional opportunity.',
-      tags: ['WHO-GMP / EU-GMP', 'Batch CoA', 'CIS & Afghanistan'],
+      intro: "Turn regional opportunity into a clear route to market. We identify local partners, source from verified manufacturers and develop the commercial strategy for the CIS region and Afghanistan.",
+      tags: ['WHO-GMP / EU-GMP Facilities', 'Batch-specific CoA', 'Local distributor network'],
       items: [
         'Market intelligence and go-to-market strategy for the CIS region and Afghanistan.',
         'Identification of reliable local partners and verified global suppliers.',
@@ -13,12 +14,12 @@ export const services = {
     },
     label: {
       title: 'European private labelling',
-      intro: 'Build your food supplement and nutraceutical range through our network of European manufacturing partners.',
-      tags: ['EU CDMOs', 'Capsules & Powders', 'Effervescent'],
+      intro: "Bring your supplement brand to life with European manufacturing partners. We coordinate formulation, production in certified facilities, packaging design, artwork and delivery, from the first concept to the finished product.",
+      tags: ['Contract manufacturing', 'Food supplements', 'Your own brand'],
       items: [
         'Formulation and product development coordination with EU-based CDMOs.',
         'Capsules, powders and effervescent tablets.',
-        'Artwork compliance and private label packaging coordination.',
+        'Packaging design, compliant artwork and private label packaging coordination.',
         'Commercial pricing, production coordination and delivery support.'
       ]
     },
@@ -37,8 +38,8 @@ export const services = {
   de: {
     market: {
       title: 'Markteintritt & globale Beschaffung',
-      intro: 'Ein klarer Weg von der Fertigungskompetenz zur regionalen Marktchance.',
-      tags: ['WHO-GMP / EU-GMP', 'Analysezertifikate', 'GUS & Afghanistan'],
+      intro: "Wir machen aus regionalen Chancen einen klaren Weg in den Markt. Wir identifizieren lokale Partner, beschaffen bei geprüften Herstellern und entwickeln die Handelsstrategie für die GUS-Region und Afghanistan.",
+      tags: ['WHO-GMP-/EU-GMP-Betriebe', 'Chargenspezifisches CoA', 'Lokales Vertriebsnetz'],
       items: [
         'Marktanalysen und Markteintrittsstrategien für die GUS-Region und Afghanistan.',
         'Auswahl zuverlässiger lokaler Partner und geprüfter globaler Lieferanten.',
@@ -48,12 +49,12 @@ export const services = {
     },
     label: {
       title: 'Europäische Eigenmarken',
-      intro: 'Entwickeln Sie Ihr Sortiment an Nahrungsergänzungsmitteln und Nutraceuticals mit unserem Netzwerk europäischer Fertigungspartner.',
-      tags: ['EU-CDMOs', 'Kapseln & Pulver', 'Brausetabletten'],
+      intro: "Verwirklichen Sie Ihre Supplement-Marke mit europäischen Fertigungspartnern. Wir koordinieren Rezepturentwicklung, Produktion in zertifizierten Betrieben, Verpackungsdesign, Artwork und Lieferung – von der ersten Idee bis zum fertigen Produkt.",
+      tags: ['Auftragsfertigung', 'Nahrungsergänzungsmittel', 'Ihre eigene Marke'],
       items: [
         'Koordination von Rezeptur und Produktentwicklung mit europäischen CDMOs.',
         'Kapseln, Pulver und Brausetabletten.',
-        'Abstimmung von konformer Gestaltung und Eigenmarkenverpackungen.',
+        'Koordination von Verpackungsdesign, konformem Artwork und Eigenmarkenverpackungen.',
         'Unterstützung bei Preisgestaltung, Produktionskoordination und Lieferung.'
       ]
     },
@@ -71,8 +72,10 @@ export const services = {
   }
 }
 
-export const regions = {
+const primaryRegions = {
   en: {
+    europe: {"label": "Europe", "title": "European manufacturing connections.", "markets": ["German subsidiary", "Certified manufacturers", "Private labelling"], "description": "Our German subsidiary connects our Afghanistan-based network with European manufacturers for sourcing, private labelling and coordinated delivery."},
+    usa: {"label": "USA", "title": "Connections across the Atlantic.", "markets": ["USA subsidiary", "Trade coordination", "Supplier relationships"], "description": "Our USA subsidiary supports supplier relationships and commercial coordination, connecting American partners with our Afghanistan-based network and target markets."},
     central: {
       label: 'Central Asia',
       title: 'Access through understanding.',
@@ -96,6 +99,8 @@ export const regions = {
     }
   },
   de: {
+    europe: {"label": "Europa", "title": "Verbindungen zur europäischen Fertigung.", "markets": ["Deutsche Tochtergesellschaft", "Zertifizierte Hersteller", "Eigenmarken"], "description": "Unsere deutsche Tochtergesellschaft verbindet unser Netzwerk mit Sitz in Afghanistan mit europäischen Herstellern für Beschaffung, Eigenmarken und koordinierte Lieferung."},
+    usa: {"label": "USA", "title": "Verbindungen über den Atlantik.", "markets": ["US-Tochtergesellschaft", "Handelskoordination", "Lieferantenbeziehungen"], "description": "Unsere US-Tochtergesellschaft unterstützt Lieferantenbeziehungen und die kaufmännische Koordination und verbindet amerikanische Partner mit unserem Netzwerk in Afghanistan und unseren Zielmärkten."},
     central: {
       label: 'Zentralasien',
       title: 'Zugang durch Verständnis.',
@@ -119,3 +124,6 @@ export const regions = {
     }
   }
 }
+
+export const services = { ...primaryServices, fa: persianData(primaryServices.en) }
+export const regions = { ...primaryRegions, fa: persianData(primaryRegions.en) }

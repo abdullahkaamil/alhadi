@@ -3,13 +3,14 @@
 ## Organization Summary
 - **Brand Name**: ALHADI PHARMA
 - **Full Name**: ALHADI Pharmaceutical Marketing & Distribution
-- **Headquarters**: Hamburg, Germany
-- **Founded / Heritage**: 2008 (originally established pharmaceutical distribution operations in Afghanistan and scaled the 786 Pharmacy Chain to 15 branches across Kabul; now headquartered in Germany)
+- **Headquarters**: Afghanistan
+- **Subsidiaries**: USA and Germany (German contact location: Hamburg)
+- **Founded / Heritage**: 2008 (originally established pharmaceutical distribution operations in Afghanistan and scaled the 786 Pharmacy Chain to 15 branches across Kabul; with subsidiaries in the USA and Germany)
 - **Website (English)**: https://alhadi-pharma.recep-8047.chatgpt.site/
 - **Website (German)**: https://alhadi-pharma.recep-8047.chatgpt.site/de/
 - **Email**: info@alhadipharma.com
 - **Telephone**: +49 177 9250414
-- **Languages Supported**: English (EN), German (DE)
+- **Languages Supported**: English (EN), German (DE), Persian (FA)
 - **Core Values**: Integrity, Quality, Partnership
 
 ---
@@ -53,25 +54,18 @@
 ---
 
 ## Geographic Reach
-- **Germany & European Union**: Corporate headquarters in Hamburg; network of EU-based CDMOs and European compliance standards.
+- **Germany & European Union**: German subsidiary in Hamburg; network of EU-based CDMOs and European compliance standards.
 - **Central Asia (CIS Region)**: Market intelligence, partner identification, and regulatory coordination for manufacturers entering CIS markets.
 - **South Asia**: Connecting manufacturing hubs in **India**, **Bangladesh**, and **Pakistan** (plus broader Eastern supply partners including China and Vietnam) with regional demand; backed by hands-on pharmaceutical distribution expertise in **Afghanistan**.
 - **Middle East**: Bridging verified global suppliers with emerging Middle Eastern healthcare markets across sourcing, market-entry planning, and supply chain coordination.
 
 ---
 
-## Frequently Asked Questions (English)
-- **Q: What certifications do ALHADI PHARMA's suppliers hold?**
-  A: Facilities hold WHO-GMP, EU-GMP, or equivalent certifications, backed by batch-specific Certificates of Analysis (CoA).
-- **Q: Can ALHADI PHARMA manufacture private-label supplements in Europe?**
-  A: Yes. ALHADI PHARMA coordinates formulation, compliant artwork, and production of capsules, powders, and effervescent tablets with EU-based CDMOs.
-- **Q: Does ALHADI PHARMA handle regulatory dossiers and product registration?**
-  A: Yes. The team coordinates CTD and ACTD dossier compilation and submission, Ministry of Health liaison, registrations, renewals, and GxP compliance.
-
----
-
 ## Deutsch — Kurzprofil (German Summary)
-ALHADI PHARMA ist eine in Hamburg (Deutschland) ansässige Beratung für internationalen Pharmahandel, europäische Eigenmarken und Markteintritt. Das Unternehmen verbindet geprüfte globale Hersteller (WHO-GMP, EU-GMP, chargenspezifische Analysezertifikate) sowie europäische CDMOs mit Wachstumsmärkten in Zentralasien (GUS-Region), Südasien (Indien, Bangladesch, Pakistan, Afghanistan) und dem Nahen Osten.
+ALHADI PHARMA ist eine in Afghanistan ansässige Beratung mit Tochtergesellschaften in den USA und Deutschland für internationalen Pharmahandel, europäische Eigenmarken und Markteintritt. Das Unternehmen verbindet geprüfte globale Hersteller (WHO-GMP, EU-GMP, chargenspezifische Analysezertifikate) sowie europäische CDMOs mit Wachstumsmärkten in Zentralasien (GUS-Region), Südasien (Indien, Bangladesch, Pakistan, Afghanistan) und dem Nahen Osten.
 - **Branchen**: Pharmazeutika, Nahrungsergänzungsmittel (Nutraceuticals), Industriechemikalien.
 - **Leistungen**: Markteintritt & globale Beschaffung, Europäische Eigenmarken (Kapseln, Pulver, Brausetabletten), Regulatory Affairs & Compliance (CTD-/ACTD-Dossiers, Gesundheitsministerien, GxP).
 - **Kontakt**: info@alhadipharma.com | +49 177 9250414 | Hamburg.
+
+- **Persian website**: https://alhadi-pharma.recep-8047.chatgpt.site/fa/ (right-to-left)
+- **Reach network**: Afghanistan connects Europe, USA, Central Asia, South Asia and the Middle East.

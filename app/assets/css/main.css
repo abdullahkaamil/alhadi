@@ -356,7 +356,7 @@ h1 span {
 }
 
 .pulse {
-  transform-origin: 291px 221px;
+  transform-origin: 320px 295px;
   animation: pulse 4s infinite;
 }
 

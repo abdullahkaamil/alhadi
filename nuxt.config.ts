@@ -1,8 +1,8 @@
 export default defineNuxtConfig({
   compatibilityDate: '2026-12-17',
   devtools: { enabled: false },
-  css: ['~/assets/css/main.css'],
-  nitro: { prerender: { routes: ['/', '/de/'] } },
+  css: ['~/assets/css/main.css', '~/assets/css/persian.css'],
+  nitro: { prerender: { routes: ['/', '/de/', '/fa/'] } },
   app: {
     head: {
       meta: [
@@ -14,12 +14,12 @@ export default defineNuxtConfig({
         { name: 'geo.placename', content: 'Hamburg' }
       ],
       link: [
-        { rel: 'icon', href: '/assets/brand.svg', type: 'image/svg+xml' },
+        { rel: 'icon', href: '/assets/brand-mark.svg?v=20261229', type: 'image/svg+xml' },
         { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
         { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
         {
           rel: 'stylesheet',
-          href: 'https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700&display=swap'
+          href: 'https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap'
         }
       ]
     }
